@@ -1,4 +1,4 @@
-import GlowTree from './GlowTree';
+import GlowTree from './GlowTreeView';
 import SpatialGraph from './SpatialGraph';
 import { MathFormula } from '../../components/MathFormula';
 import { useMemo, useState } from 'react';

@@ -9,6 +9,7 @@ export const appTags = [
   { id: "verfahrenstechnik", label: "Verfahrenstechnik" },
 ] as const;
 export const appRegistry = [
+  { path: "/pumpen-anlagenkennlinien", tags: ["vorlesung", "anlagentechnik", "verfahrenstechnik"], name: "Pumpen- und Anlagenkennlinien", description: "Rohrleitungen zusammenstellen, Betriebspunkte untersuchen und Drehzahlregelung mit Drosselung vergleichen.", component: lazy(() => import("./apps/pumpen-anlagenkennlinien/App")) },
   { path: "/lackierverluste", tags: ["vorlesung", "applikationstechnik"],
     name: "Lackierverluste", description: "Restentleerbarkeit, Umfüllverluste und Overspray bei der manuellen Spritzapplikation chargenweise bilanzieren.", component: lazy(() => import("./apps/lackierverluste/App")) },
   { path: "/pulverkreislauf", tags: ["vorlesung", "applikationstechnik"],
