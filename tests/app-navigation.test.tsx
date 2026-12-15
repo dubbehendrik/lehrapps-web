@@ -46,6 +46,13 @@ describe('hashtag directory', () => {
     for(const app of appRegistry) expect(html.includes('aria-label="'+app.name+' öffnen"')).toBe(app.tags.includes(tag.id));
     expect(html).not.toContain('Fokus:');expect(html).not.toContain('app-card');
   });
+  it('provides a main heading and an accessible filter disclosure on the overview', () => {
+    const html = page('/');
+    expect(html).toContain('<h1 class="site-name">Lehr-Apps</h1>');
+    expect(html).toContain('aria-expanded="false" aria-controls="hashtag-options"');
+    expect(html).toContain('Alle ausgewählten');
+    expect(page('/?mode=OR')).toContain('Mindestens einer');
+  });
   it('preserves filters in the app opening link', () => {
     const html=page('/?tag=labor&tag=mathematik&mode=OR');
     expect(html).toContain('/bayes-optimierung?tag=labor&amp;tag=mathematik&amp;mode=OR');
@@ -53,7 +60,7 @@ describe('hashtag directory', () => {
   });
   it('renders seven independently pressed filters and the mode toggle on an app page', () => {
     const html=renderToStaticMarkup(<MemoryRouter initialEntries={['/bls-bahnplanung?tag=vorlesung&mode=OR']}><SiteHeader/></MemoryRouter>);
-    expect(html.match(/<button /g)).toHaveLength(8);
+    expect(html.match(/<button /g)).toHaveLength(9);
     expect(html).toContain('Filterverknüpfung: OR. Auf AND umschalten');
     expect(html).toContain('#Mathematik &amp; Statistik');
     expect(html).toContain('<p class="site-name">Lehr-Apps</p>');
