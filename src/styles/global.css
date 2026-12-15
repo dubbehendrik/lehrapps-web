@@ -66,3 +66,4 @@ html{scroll-padding-top:calc(var(--site-header-height,200px) + 16px)}main h1:fir
   .app-list h2{font-size:1.2rem}.app-open{padding:10px 16px}
 }
 @media(max-width:450px){.app-list-row{flex-wrap:wrap}.app-list-description{flex-basis:100%}.app-open{margin-left:auto}}
+@media(min-width:701px){.hashtag-button{padding:8px 10px;font-size:.85rem}}
